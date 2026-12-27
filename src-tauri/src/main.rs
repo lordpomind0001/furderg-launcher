@@ -140,7 +140,7 @@ async fn run(app: AppHandle, reinstall: Option<Component>) -> Result<(), Failure
     let link = state.link.lock().unwrap().clone().ok_or_else(|| {
         Failure::new(
             "Nothing to launch",
-            "Open a game from the Polytoria website.",
+            "Open a game from the FurDerg website.",
         )
         .no_retry()
     })?;
@@ -164,7 +164,7 @@ async fn run(app: AppHandle, reinstall: Option<Component>) -> Result<(), Failure
     if updates.maintenance {
         return Err(Failure::new(
             "Down for maintenance",
-            "Polytoria is being worked on. Try again in a bit.",
+            "FurDerg is being worked on. Try again in a bit.",
         ));
     }
     let update = match component {
@@ -258,14 +258,14 @@ fn main() {
             let data_dir = app
                 .path()
                 .app_local_data_dir()
-                .unwrap_or_else(|_| std::env::temp_dir().join("Polytoria"));
+                .unwrap_or_else(|_| std::env::temp_dir().join("FurDerg"));
             let _ = LOG.set(data_dir.join("Launcher.log"));
             log!("---- launcher start ----");
 
             #[cfg(target_os = "linux")]
             if std::env::var_os("APPIMAGE").is_some() {
                 if let Err(e) = app.deep_link().register_all() {
-                    log!("couldn't register polytoria:// handler: {e}");
+                    log!("couldn't register furderg:// handler: {e}");
                 }
             }
 
@@ -275,7 +275,7 @@ fn main() {
                 .ok();
 
             let Some(link) = link else {
-                if launch::open_browser("https://polytoria.com/places").is_err() {
+                if launch::open_browser("https://furderg.pumid.lol/places").is_err() {
                     log!("couldn't open the browser");
                 }
                 app.handle().exit(0);
@@ -290,7 +290,7 @@ fn main() {
             let _ = window.set_background_color(Some(tauri::window::Color(0, 0, 0, 0)));
 
             let http = reqwest::Client::builder()
-                .user_agent(format!("PolytoriaLauncher/{}", env!("CARGO_PKG_VERSION")))
+                .user_agent(format!("FurDergLauncher/{}", env!("CARGO_PKG_VERSION")))
                 .connect_timeout(Duration::from_secs(15))
                 .read_timeout(Duration::from_secs(60))
                 .build()?;
@@ -318,7 +318,7 @@ fn main() {
                         &handle,
                         Failure::new(
                             "That link didn't work",
-                            "Open the game again from the Polytoria website.",
+                            "Open the game again from the FurDerg website.",
                         )
                         .no_retry()
                         .log(e),

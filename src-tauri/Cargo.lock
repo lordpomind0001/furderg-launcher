@@ -1163,6 +1163,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "furlauncher"
+version = "5.0.0-beta1"
+dependencies = [
+ "anyhow",
+ "reqwest 0.12.28",
+ "serde",
+ "serde_json",
+ "sevenz-rust",
+ "tauri",
+ "tauri-build",
+ "tauri-plugin-deep-link",
+ "tauri-plugin-single-instance",
+ "tokio",
+]
+
+[[package]]
 name = "futures-channel"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2806,22 +2822,6 @@ dependencies = [
  "pin-project-lite",
  "rustix",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "polylauncher"
-version = "5.0.0-beta1"
-dependencies = [
- "anyhow",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "sevenz-rust",
- "tauri",
- "tauri-build",
- "tauri-plugin-deep-link",
- "tauri-plugin-single-instance",
- "tokio",
 ]
 
 [[package]]

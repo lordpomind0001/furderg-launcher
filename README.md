@@ -1,1 +1,1 @@
-# Polytoria Launcher!!
+# FurDerg Launcher!!

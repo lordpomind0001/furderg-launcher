@@ -52,7 +52,7 @@ pub async fn check(
     }
 
     let res = http
-        .get("https://api.polytoria.com/v1/launcher/updates")
+        .get("https://api.furderg.pumid.lol/v1/launcher/updates")
         .query(&query)
         .header("Authorization", token)
         .send()
@@ -68,7 +68,7 @@ pub async fn check(
             .ok()
             .and_then(|v| v["Message"].as_str().map(String::from))
             .filter(|m| !m.trim().is_empty())
-            .unwrap_or_else(|| "Open the game again from the Polytoria website.".into());
+            .unwrap_or_else(|| "Open the game again from the FurDerg website.".into());
         return Err(Failure::new("Couldn't get in", reason).no_retry());
     }
     if !status.is_success() {
@@ -88,7 +88,7 @@ pub async fn install(
     let name = component.name();
     phase(app, Phase::Downloading);
 
-    let tmp = std::env::temp_dir().join("Polytoria");
+    let tmp = std::env::temp_dir().join("FurDerg");
     fs::create_dir_all(&tmp)?;
     let archive = tmp.join(format!("{name}.download"));
 
@@ -137,7 +137,7 @@ async fn download(
     path: &Path,
 ) -> anyhow::Result<()> {
     let mut req = state.http.get(url);
-    if url.contains("api.polytoria.com") {
+    if url.contains("api.furderg.pumid.lol") {
         req = req.header("Authorization", token);
     }
     let mut res = req.send().await?;

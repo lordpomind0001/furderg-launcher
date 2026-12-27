@@ -10,7 +10,7 @@ export async function loadModel(canvas: HTMLCanvasElement) {
     import('three/examples/jsm/loaders/GLTFLoader.js'),
   ]);
 
-  const gltf = await new GLTFLoader().loadAsync('/models/PolytorianModel.glb');
+  const gltf = await new GLTFLoader().loadAsync('/models/FurDergnModel.glb');
   const model = gltf.scene;
   const material = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
   model.traverse((child) => {

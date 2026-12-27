@@ -34,14 +34,14 @@
 		InitPluginsDir
 		File /oname=$PLUGINSDIR\vc_redist.x64.exe "${VCREDIST_FILE}"
 		ClearErrors
-		ExecShellWait "runas" "$PLUGINSDIR\vc_redist.x64.exe" '/install /quiet /norestart /log "$TEMP\Polytoria-vcredist-x64.log"' SW_HIDE
+		ExecShellWait "runas" "$PLUGINSDIR\vc_redist.x64.exe" '/install /quiet /norestart /log "$TEMP\FurDerg-vcredist-x64.log"' SW_HIDE
 		Delete "$PLUGINSDIR\vc_redist.x64.exe"
 
 		${If} ${Errors}
 			${If} $R3 == "1"
-				MessageBox MB_ICONSTOP|MB_OK "Polytoria requires the Microsoft Visual C++ Redistributable to be installed.$\r$\n$\r$\nSetup tried but couldn't start the installer. Try running the installer as an administrator or install it manually from https://aka.ms/vs/17/release/vc_redist.x64.exe"
+				MessageBox MB_ICONSTOP|MB_OK "FurDerg requires the Microsoft Visual C++ Redistributable to be installed.$\r$\n$\r$\nSetup tried but couldn't start the installer. Try running the installer as an administrator or install it manually from https://aka.ms/vs/17/release/vc_redist.x64.exe"
 			${Else}
-				MessageBox MB_ICONSTOP|MB_OK "Polytoria requires version ${VCREDIST_MIN_VERSION} or later of the Microsoft Visual C++ Redistributable.$\r$\n$\r$\nSetup tried but couldn't start the installer. Try running the installer as an administrator or install it manually from https://aka.ms/vs/17/release/vc_redist.x64.exe"
+				MessageBox MB_ICONSTOP|MB_OK "FurDerg requires version ${VCREDIST_MIN_VERSION} or later of the Microsoft Visual C++ Redistributable.$\r$\n$\r$\nSetup tried but couldn't start the installer. Try running the installer as an administrator or install it manually from https://aka.ms/vs/17/release/vc_redist.x64.exe"
 			${EndIf}
 			Abort
 		${EndIf}
@@ -56,20 +56,20 @@
 		${EndIf}
 
 		${If} $R0 == ""
-			MessageBox MB_ICONSTOP|MB_OK "Failed to install the Microsoft Visual C++ Redistributable.$\r$\n$\r$\nCheck $TEMP\Polytoria-vcredist-x64.log for details, or install it manually from https://aka.ms/vs/17/release/vc_redist.x64.exe and try again."
+			MessageBox MB_ICONSTOP|MB_OK "Failed to install the Microsoft Visual C++ Redistributable.$\r$\n$\r$\nCheck $TEMP\FurDerg-vcredist-x64.log for details, or install it manually from https://aka.ms/vs/17/release/vc_redist.x64.exe and try again."
 			Abort
 		${EndIf}
 
 		${VersionCompare} "$R0" "${VCREDIST_MIN_VERSION}" $R2
 
 		${If} $R2 == "2"
-			MessageBox MB_ICONSTOP|MB_OK "The Microsoft Visual C++ Redistributable is still outdated after installation.$\r$\n$\r$\nCheck $TEMP\Polytoria-vcredist-x64.log for details, or install the latest from https://aka.ms/vs/17/release/vc_redist.x64.exe and try again."
+			MessageBox MB_ICONSTOP|MB_OK "The Microsoft Visual C++ Redistributable is still outdated after installation.$\r$\n$\r$\nCheck $TEMP\FurDerg-vcredist-x64.log for details, or install the latest from https://aka.ms/vs/17/release/vc_redist.x64.exe and try again."
 			Abort
 		${EndIf}
 	${EndIf}
 !macroend
 
 !macro NSIS_HOOK_POSTUNINSTALL
-	RMDir /r "$LOCALAPPDATA\polytoria-updater"
-	RMDir /r "$TEMP\Polytoria"
+	RMDir /r "$LOCALAPPDATA\furderg-updater"
+	RMDir /r "$TEMP\FurDerg"
 !macroend

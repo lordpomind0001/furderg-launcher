@@ -32,8 +32,8 @@ pub struct Link {
 pub fn parse(args: &[String]) -> anyhow::Result<Link> {
     let link = args
         .iter()
-        .find_map(|a| a.strip_prefix("polytoria://"))
-        .context("no polytoria:// link")?;
+        .find_map(|a| a.strip_prefix("furderg://"))
+        .context("no furderg:// link")?;
 
     let mut parts = link.splitn(3, '/');
     let kind = parts.next().unwrap_or_default().to_lowercase();
@@ -69,11 +69,11 @@ pub fn parse(args: &[String]) -> anyhow::Result<Link> {
 pub fn binary(data_dir: &Path, component: Component, version: &str) -> PathBuf {
     let name = component.name();
     let binary = if cfg!(target_os = "windows") {
-        format!("Polytoria {name}.exe")
+        format!("FurDerg {name}.exe")
     } else if cfg!(target_os = "macos") {
-        format!("Polytoria {name}.app/Contents/MacOS/Polytoria {name}")
+        format!("FurDerg {name}.app/Contents/MacOS/FurDerg {name}")
     } else {
-        format!("Polytoria {name}.x86_64")
+        format!("FurDerg {name}.x86_64")
     };
     data_dir.join(name).join(version).join(binary)
 }

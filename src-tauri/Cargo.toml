@@ -1,7 +1,7 @@
 [package]
-name = "polylauncher"
+name = "furlauncher"
 version = "5.0.0-beta1"
-description = "Launcher for Polytoria"
+description = "Launcher for FurDerg"
 authors = ["remi"]
 edition = "2021"
 
